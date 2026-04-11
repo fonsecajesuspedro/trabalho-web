@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 4 – Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <ul>
+      PROPRIEDADE CSS  : list-style
+      ──────────────────────────────────────
+      list-style é um atalho para controlar:
+        list-style-type     → o marcador (disc, square, none, etc.)
+        list-style-position → dentro ou fora do texto
+        list-style-image    → usa uma imagem como marcador
+      Aqui usamos list-style: none para remover os bullets padrão
+      e criamos marcadores personalizados com ::before.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #faf7f2;
+      color: #2c2c2c;
+      padding: 60px 20px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho do blog */
+    .blog-header {
+      border-bottom: 3px solid #2c2c2c;
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+    }
+
+    .blog-header .label {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b5651d;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .blog-header h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <ul> */
+    ul.posts {
+      /* ★ PROPRIEDADE OBRIGATÓRIA: list-style */
+      list-style: none;   /* remove o bullet padrão */
+
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Cada item da lista = um post */
+    ul.posts li {
+      border-bottom: 1px solid #e0d9cf;
+      padding: 32px 0;
+      position: relative;
+    }
+
+    ul.posts li:first-child { padding-top: 0; }
+
+    /* Marcador personalizado usando ::before (substitui o list-style padrão) */
+    ul.posts li::before {
+      content: '▸';
+      color: #b5651d;
+      font-size: 1.1rem;
+      margin-right: 8px;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .post-date {
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .post-tag {
+      font-size: 0.72rem;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .post-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .post-summary {
+      font-size: 0.97rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #b5651d;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .read-more:hover { border-color: #b5651d; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="blog-header">
+      <p class="label">Exercício 04</p>
+      <h1>Blog de Desenvolvimento Web</h1>
+    </div>
+
+    <!-- ★ TAG OBRIGATÓRIA: <ul> -->
+    <ul class="posts">
+
+      <li>
+        <div class="post-meta">
+          <span class="post-date">10 de abril de 2026</span>
+          <span class="post-tag">HTML</span>
+        </div>
+        <h2 class="post-title">O que é HTML e por que ele importa?</h2>
+        <p class="post-summary">
+          HTML é a linguagem de marcação que estrutura todo o conteúdo da web.
+          Neste post entendemos tags, atributos e como o navegador interpreta
+          cada elemento para montar a página que você vê.
+        </p>
+        <a href="#" class="read-more">Ler mais →</a>
+      </li>
+
+      <li>
+        <div class="post-meta">
+          <span class="post-date">08 de abril de 2026</span>
+          <span class="post-tag">CSS</span>
+        </div>
+        <h2 class="post-title">CSS Grid vs Flexbox: quando usar cada um?</h2>
+        <p class="post-summary">
+          Duas das ferramentas mais poderosas de layout do CSS. Grid é ideal
+          para layouts bidimensionais (linhas e colunas), enquanto Flexbox
+          brilha em uma única direção. Veja exemplos práticos dos dois.
+        </p>
+        <a href="#" class="read-more">Ler mais →</a>
+      </li>
+
+      <li>
+        <div class="post-meta">
+          <span class="post-date">05 de abril de 2026</span>
+          <span class="post-tag">Design</span>
+        </div>
+        <h2 class="post-title">Como escolher uma boa paleta de cores para o seu site</h2>
+        <p class="post-summary">
+          A cor transmite emoção antes mesmo de o visitante ler uma palavra.
+          Aprenda a teoria das cores, contraste e como usar variáveis CSS
+          para manter consistência em todo o projeto.
+        </p>
+        <a href="#" class="read-more">Ler mais →</a>
+      </li>
+
+      <li>
+        <div class="post-meta">
+          <span class="post-date">01 de abril de 2026</span>
+          <span class="post-tag">JavaScript</span>
+        </div>
+        <h2 class="post-title">Introdução ao JavaScript: tornando páginas interativas</h2>
+        <p class="post-summary">
+          Após dominar HTML e CSS, o próximo passo é JavaScript.
+          Ele permite responder a cliques, buscar dados de uma API
+          e atualizar a página sem recarregar — tudo em tempo real.
+        </p>
+        <a href="#" class="read-more">Ler mais →</a>
+      </li>
+
+    </ul>
+
+  </div>
+</body>
+</html>

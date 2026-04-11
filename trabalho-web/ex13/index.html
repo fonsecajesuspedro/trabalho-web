@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 13 – Promoções</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <del>
+      PROPRIEDADE CSS  : color
+      ──────────────────────────────────────
+      <del> marca texto que foi removido/substituído.
+      Semanticamente correto para mostrar preço antigo riscado.
+      O navegador aplica line-through automaticamente.
+
+      color define a cor do texto de um elemento.
+      Aceita: nomes (red), hex (#ff0000), rgb(), hsl().
+      Aqui usamos color para diferenciar visualmente:
+        - preço antigo: cor cinza (riscado com <del>)
+        - preço novo: cor vermelha (destaque de oferta)
+        - desconto: cor verde (positivo)
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #fff7f0;
+      padding: 60px 20px;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .banner {
+      background: #ff3c00;
+      color: #fff;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.1;
+    }
+
+    header p { color: #888; margin-top: 8px; }
+
+    /* Grade de produtos em promoção */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .promo-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+    }
+
+    /* Badge de desconto no canto */
+    .discount-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: #ff3c00;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: color */
+      color: #ffffff;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .card-body p.desc {
+      font-size: 0.87rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: color */
+      color: #888888;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-new {
+      font-size: 1.4rem;
+      font-weight: 900;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: color – vermelho = oferta */
+      color: #ff3c00;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <del> — preço original riscado */
+    del {
+      font-size: 0.95rem;
+      font-weight: 400;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: color – cinza = desatualizado */
+      color: #bbb;
+    }
+
+    .saving {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: color – verde = economia */
+      color: #16a34a;
+    }
+
+    .btn-offer {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-offer:hover { background: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <span class="banner">🔥 Ofertas especiais</span>
+      <h1>Promoções de Hoje</h1>
+      <p>Preços com desconto por tempo limitado</p>
+    </header>
+
+    <div class="promo-grid">
+
+      <div class="promo-card">
+        <span class="discount-badge">-30%</span>
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70"
+          alt="Relógio"/>
+        <div class="card-body">
+          <h2>Relógio Clássico</h2>
+          <p class="desc">Design elegante, pulseira em couro e resistência à água.</p>
+          <div class="price-row">
+            <span class="price-new">R$ 349,90</span>
+            <!-- ★ TAG OBRIGATÓRIA: <del> -->
+            <del>R$ 499,90</del>
+          </div>
+          <p class="saving">Você economiza R$ 150,00</p>
+          <button class="btn-offer">Aproveitar Oferta</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <span class="discount-badge">-45%</span>
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=70"
+          alt="Fone de ouvido"/>
+        <div class="card-body">
+          <h2>Fone Wireless Pro</h2>
+          <p class="desc">Cancelamento de ruído ativo, 30h de bateria, áudio Hi-Fi.</p>
+          <div class="price-row">
+            <span class="price-new">R$ 219,90</span>
+            <del>R$ 399,90</del>
+          </div>
+          <p class="saving">Você economiza R$ 180,00</p>
+          <button class="btn-offer">Aproveitar Oferta</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <span class="discount-badge">-25%</span>
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=70"
+          alt="Câmera"/>
+        <div class="card-body">
+          <h2>Câmera Instantânea</h2>
+          <p class="desc">Fotos reveladas na hora, lentes coloridas incluídas.</p>
+          <div class="price-row">
+            <span class="price-new">R$ 299,90</span>
+            <del>R$ 399,90</del>
+          </div>
+          <p class="saving">Você economiza R$ 100,00</p>
+          <button class="btn-offer">Aproveitar Oferta</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <span class="discount-badge">-50%</span>
+        <img class="card-img"
+          src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=70"
+          alt="Tênis"/>
+        <div class="card-body">
+          <h2>Tênis Esportivo</h2>
+          <p class="desc">Solado air, cabedal em mesh respirável, disponível em 6 cores.</p>
+          <div class="price-row">
+            <span class="price-new">R$ 179,90</span>
+            <del>R$ 359,90</del>
+          </div>
+          <p class="saving">Você economiza R$ 180,00</p>
+          <button class="btn-offer">Aproveitar Oferta</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 10 – Testemunhos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <blockquote>
+      PROPRIEDADE CSS  : font-style
+      ──────────────────────────────────────
+      <blockquote> é a tag semântica correta para citações longas.
+      Navegadores aplicam um recuo padrão a ela, que podemos
+      sobrescrever com CSS.
+
+      font-style controla se o texto é normal ou itálico:
+        font-style: normal  → texto reto (padrão)
+        font-style: italic  → itálico "real" (glifo do font)
+        font-style: oblique → inclinação artificial
+      Citações em itálico é uma convenção tipográfica clássica.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #0f1117;
+      color: #fff;
+      padding: 80px 24px;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      color: #f5f0e8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: #1a1b25;
+      border: 1px solid #2a2b38;
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .testimonial-card:hover { border-color: #c9a96e; }
+
+    .quote-icon {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      line-height: 0.6;
+      color: #c9a96e;
+      opacity: 0.6;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <blockquote> */
+    blockquote {
+      margin: 0;
+      padding: 0;
+    }
+
+    blockquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #d4cfc7;
+      margin-bottom: 24px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: font-style */
+      font-style: italic;
+    }
+
+    /* Rodapé da citação: autor */
+    blockquote footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    blockquote footer img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #c9a96e;
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #f5f0e8;
+
+      /* nome em estilo normal, não itálico */
+      font-style: normal;
+    }
+
+    .author-role {
+      font-size: 0.78rem;
+      color: #666;
+    }
+
+    /* Estrelas de avaliação */
+    .stars {
+      color: #c9a96e;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <p class="eyebrow">Exercício 10</p>
+      <h1>O que dizem sobre nós</h1>
+    </header>
+
+    <div class="grid">
+
+      <div class="testimonial-card">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★★</div>
+        <!-- ★ TAG OBRIGATÓRIA: <blockquote> -->
+        <blockquote>
+          <p>
+            O curso transformou minha forma de enxergar o desenvolvimento web.
+            Aprendi que HTML não é só estrutura — é semântica e acessibilidade.
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=ana&backgroundColor=b6e3f4" alt="Ana Lima"/>
+            <div>
+              <p class="author-name">Ana Lima</p>
+              <p class="author-role">Front-end Developer</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★★</div>
+        <blockquote>
+          <p>
+            Nunca pensei que CSS pudesse ser tão poderoso. Flexbox e Grid
+            resolveram todos os meus problemas de layout de uma vez!
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=carlos&backgroundColor=ffdfbf" alt="Carlos Souza"/>
+            <div>
+              <p class="author-name">Carlos Souza</p>
+              <p class="author-role">UI Designer</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★☆</div>
+        <blockquote>
+          <p>
+            A melhor parte foi aprender a usar tags semânticas corretamente.
+            Meu site ficou muito melhor para o Google e para leitores de tela.
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=julia&backgroundColor=d1f0c2" alt="Julia Martins"/>
+            <div>
+              <p class="author-name">Julia Martins</p>
+              <p class="author-role">Web Developer</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★★</div>
+        <blockquote>
+          <p>
+            Os exercícios práticos fizeram toda a diferença. Cada página
+            construída reforçou um conceito diferente — aprendizado real.
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=pedro&backgroundColor=ffd5dc" alt="Pedro Alves"/>
+            <div>
+              <p class="author-name">Pedro Alves</p>
+              <p class="author-role">Estudante de TI</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

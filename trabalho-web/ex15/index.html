@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 15 – Lançamento de Produto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <time>
+      PROPRIEDADE CSS  : animation
+      ──────────────────────────────────────
+      <time> é a tag semântica para datas e horários.
+      Atributo datetime= fornece a data em formato legível por máquinas.
+      Exemplo: <time datetime="2026-05-01">1º de maio de 2026</time>
+
+      animation é o atalho para animar elementos com @keyframes:
+        animation: nome duração timing iteração;
+      Passos:
+        1) Definir a animação com @keyframes
+        2) Aplicar com animation: nome duração timing infinite
+
+      Aqui animamos a contagem regressiva com um pulsar
+      e os números com um efeito de flip/fade.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: #030712;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fundo animado com partículas pseudo-elementos */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(16,185,129,0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page { position: relative; z-index: 1; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.2);
+      border: 1px solid rgba(99,102,241,0.5);
+      color: #a5b4fc;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 24px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: animation */
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    /* ─── CONTAGEM REGRESSIVA ─── */
+    .countdown-label {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #6366f1;
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <time> */
+    .countdown-block time {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      height: 90px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: animation */
+      animation: flipIn 0.4s ease;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    /* Separador ":" */
+    .sep {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #334155;
+      align-self: flex-start;
+      margin-top: 22px;
+      animation: blink 1s step-start infinite;
+    }
+
+    /* ─── PRODUTO ─── */
+    .product-img {
+      width: min(340px, 80vw);
+      border-radius: 24px;
+      box-shadow: 0 0 80px rgba(99,102,241,0.3);
+      margin-bottom: 64px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* ─── RECURSOS ─── */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      max-width: 800px;
+      margin: 0 auto 64px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px 24px;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .feature .fi { font-size: 1.8rem; margin-bottom: 8px; }
+    .feature h3 { font-size: 0.95rem; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+    .feature p  { font-size: 0.82rem; color: #64748b; }
+
+    /* ─── FORMULÁRIO DE PRÉ-VENDA ─── */
+    .presale {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 24px;
+      padding: 40px 36px;
+      max-width: 480px;
+      margin: 0 auto 80px;
+      text-align: center;
+    }
+
+    .presale h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+    .presale p  { font-size: 0.88rem; color: #64748b; margin-bottom: 24px; }
+
+    .presale input[type="email"] {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .presale input:focus { border-color: #6366f1; }
+    .presale input::placeholder { color: #475569; }
+
+    .presale button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .presale button:hover { opacity: 0.85; }
+
+    /* ─── KEYFRAMES ─── */
+
+    /* Pulsação suave */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.7; transform: scale(0.97); }
+    }
+
+    /* Flip dos números */
+    @keyframes flipIn {
+      from { opacity: 0; transform: rotateX(-90deg) scale(0.8); }
+      to   { opacity: 1; transform: rotateX(0deg) scale(1); }
+    }
+
+    /* Flutuação do produto */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    /* Piscada do separador */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+
+      <span class="badge">✦ Lançamento Exclusivo</span>
+
+      <h1>O produto que vai<br/><em>mudar tudo</em></h1>
+      <p class="tagline">
+        Uma experiência completamente nova está chegando.
+        Registre seu interesse e seja o primeiro a saber quando abrirmos as pré-vendas.
+      </p>
+
+      <!-- ─── CONTAGEM REGRESSIVA ─── -->
+      <p class="countdown-label">Lança em</p>
+      <div class="countdown" id="countdown">
+
+        <div class="countdown-block">
+          <!-- ★ TAG OBRIGATÓRIA: <time> -->
+          <time id="days" datetime="">00</time>
+          <span class="time-label">Dias</span>
+        </div>
+
+        <span class="sep">:</span>
+
+        <div class="countdown-block">
+          <time id="hours" datetime="">00</time>
+          <span class="time-label">Horas</span>
+        </div>
+
+        <span class="sep">:</span>
+
+        <div class="countdown-block">
+          <time id="minutes" datetime="">00</time>
+          <span class="time-label">Min</span>
+        </div>
+
+        <span class="sep">:</span>
+
+        <div class="countdown-block">
+          <time id="seconds" datetime="">00</time>
+          <span class="time-label">Seg</span>
+        </div>
+
+      </div>
+
+      <!-- Imagem do produto -->
+      <img class="product-img"
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"
+        alt="Produto em lançamento"/>
+
+      <!-- Recursos destacados -->
+      <div class="features">
+        <div class="feature">
+          <div class="fi">⚡</div>
+          <h3>Ultra Rápido</h3>
+          <p>Performance 3× superior à geração anterior.</p>
+        </div>
+        <div class="feature">
+          <div class="fi">🔒</div>
+          <h3>Seguro por Padrão</h3>
+          <p>Criptografia de ponta a ponta em todos os dados.</p>
+        </div>
+        <div class="feature">
+          <div class="fi">🌍</div>
+          <h3>Sustentável</h3>
+          <p>100% de energia renovável na produção.</p>
+        </div>
+      </div>
+
+      <!-- Formulário de pré-venda -->
+      <div class="presale">
+        <h2>Quero ser avisado 🚀</h2>
+        <p>Deixe seu e-mail e garantiremos acesso antecipado com desconto exclusivo.</p>
+        <form action="#" method="post">
+          <input type="email" name="email" placeholder="seu@email.com" required/>
+          <button type="submit">Entrar na Lista VIP →</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Data de lançamento: 30 dias a partir de hoje
+    const launch = new Date();
+    launch.setDate(launch.getDate() + 30);
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function updateCountdown() {
+      const now  = new Date();
+      const diff = launch - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<p style="color:#10b981;font-size:1.5rem;font-weight:700;">🎉 Chegou o dia!</p>';
+        return;
+      }
+
+      const days    = Math.floor(diff / 86400000);
+      const hours   = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+
+      // Atualiza o atributo datetime e o conteúdo
+      const dEl = document.getElementById('days');
+      const hEl = document.getElementById('hours');
+      const mEl = document.getElementById('minutes');
+      const sEl = document.getElementById('seconds');
+
+      dEl.textContent = pad(days);    dEl.setAttribute('datetime', `P${days}D`);
+      hEl.textContent = pad(hours);   hEl.setAttribute('datetime', `PT${hours}H`);
+      mEl.textContent = pad(minutes); mEl.setAttribute('datetime', `PT${minutes}M`);
+      sEl.textContent = pad(seconds); sEl.setAttribute('datetime', `PT${seconds}S`);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>

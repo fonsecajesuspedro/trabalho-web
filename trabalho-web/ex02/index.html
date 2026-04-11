@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 2 – Página de Perfil</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <img>
+      PROPRIEDADE CSS  : border-radius
+      ──────────────────────────────────────
+      border-radius arredonda os cantos de um elemento.
+      Com 50% transforma qualquer quadrado em círculo perfeito.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f0eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .profile-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 48px 40px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <img> com ★ PROPRIEDADE OBRIGATÓRIA: border-radius */
+    .avatar-wrapper img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: border-radius */
+      border-radius: 50%;
+
+      border: 5px solid #fff;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      display: block;
+    }
+
+    /* Bolinha de status online */
+    .online-dot {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      background: #22c55e;
+      border-radius: 50%;
+      border: 3px solid #fff;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .role {
+      font-size: 0.9rem;
+      color: #e67e22;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      font-size: 0.97rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    /* Mini estatísticas */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 28px;
+      padding: 20px 0;
+      border-top: 1px solid #f0ece8;
+      border-bottom: 1px solid #f0ece8;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Links de redes sociais */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .social-links a:hover { transform: translateY(-2px); opacity: 0.85; }
+
+    .btn-github  { background: #1a1a2e; color: #fff; }
+    .btn-linkedin{ background: #0077b5; color: #fff; }
+    .btn-insta   { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+
+    <div class="avatar-wrapper">
+      <!-- ★ TAG OBRIGATÓRIA: <img> -->
+      <img
+        src="https://api.dicebear.com/8.x/adventurer/svg?seed=web&backgroundColor=ffdfbf"
+        alt="Foto de perfil"
+      />
+      <div class="online-dot"></div>
+    </div>
+
+    <h1>Seu Nome Aqui</h1>
+    <p class="role">Desenvolvedor Web</p>
+
+    <p class="bio">
+      Estudante de programação web apaixonado por criar interfaces
+      bonitas e funcionais. Adoro transformar ideias em código
+      e aprender algo novo a cada projeto.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><strong>12</strong><span>Projetos</span></div>
+      <div class="stat"><strong>3</strong><span>Anos</span></div>
+      <div class="stat"><strong>08</strong><span>Exercícios</span></div>
+    </div>
+
+    <div class="social-links">
+      <a href="#" class="btn-github">GitHub</a>
+      <a href="#" class="btn-linkedin">LinkedIn</a>
+      <a href="#" class="btn-insta">Instagram</a>
+    </div>
+
+  </div>
+</body>
+</html>

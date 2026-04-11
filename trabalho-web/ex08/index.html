@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 8 – Página de Produto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,400&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <button>
+      PROPRIEDADE CSS  : box-sizing
+      ──────────────────────────────────────
+      box-sizing define como largura e altura são calculadas:
+
+      box-sizing: content-box (padrão)
+        → padding e border são ADICIONADOS à largura declarada
+        → width: 200px + padding: 20px = elemento ocupa 240px
+
+      box-sizing: border-box  ← o mais usado em projetos modernos
+        → padding e border estão INCLUÍDOS na largura declarada
+        → width: 200px + padding: 20px = elemento ainda ocupa 200px
+
+      A maioria dos desenvolvedores faz * { box-sizing: border-box }
+      para evitar cálculos surpresa de layout.
+    */
+
+    /* ★ PROPRIEDADE OBRIGATÓRIA aplicada globalmente */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      background: #fdf6ee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 620px) {
+      .product-card { grid-template-columns: 1fr; }
+    }
+
+    /* Coluna da imagem */
+    .product-image-col {
+      background: #f5e6d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      position: relative;
+    }
+
+    .product-image-col img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 16px;
+      object-fit: cover;
+      aspect-ratio: 1;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: #d4521a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    /* Coluna de informações */
+    .product-info-col {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .category {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d4521a;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .price-current {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #d4521a;
+    }
+
+    .price-old {
+      font-size: 1rem;
+      color: #bbb;
+      text-decoration: line-through;
+    }
+
+    .description {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Avaliação */
+    .stars { color: #f59e0b; font-size: 1.1rem; letter-spacing: 2px; }
+
+    .rating-text {
+      font-size: 0.82rem;
+      color: #999;
+      margin-left: 6px;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <button> */
+    button.btn-buy {
+      width: 100%;
+      padding: 16px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Mulish', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: box-sizing
+         Com border-box, o padding está DENTRO dos 100%,
+         então o botão nunca transborda o container. */
+      box-sizing: border-box;
+
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button.btn-buy:hover {
+      background: #333;
+      transform: translateY(-1px);
+    }
+
+    button.btn-wishlist {
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      color: #1a1a1a;
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 2px solid #e0d5c8;
+      border-radius: 14px;
+      cursor: pointer;
+      box-sizing: border-box;   /* ← também aplicado aqui */
+      transition: border-color 0.2s;
+    }
+
+    button.btn-wishlist:hover { border-color: #1a1a1a; }
+  </style>
+</head>
+<body>
+
+  <div class="product-card">
+
+    <!-- Coluna da imagem -->
+    <div class="product-image-col">
+      <span class="badge-new">Novo</span>
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"
+        alt="Relógio minimalista"
+      />
+    </div>
+
+    <!-- Coluna de informações -->
+    <div class="product-info-col">
+
+      <p class="category">Acessórios · Relógios</p>
+
+      <h1>Relógio Minimalista Classic</h1>
+
+      <div class="price-row">
+        <span class="price-current">R$ 349,90</span>
+        <span class="price-old">R$ 499,90</span>
+      </div>
+
+      <div>
+        <span class="stars">★★★★★</span>
+        <span class="rating-text">(128 avaliações)</span>
+      </div>
+
+      <p class="description">
+        Design elegante com pulseira em couro legítimo e caixa em aço
+        inoxidável. Resistente à água (50m), movimento de quartzo japonês
+        e garantia de 2 anos. O companheiro perfeito para qualquer ocasião.
+      </p>
+
+      <!-- ★ TAG OBRIGATÓRIA: <button> -->
+      <button class="btn-buy">🛒 Comprar Agora</button>
+      <button class="btn-wishlist">♡ Adicionar à Lista de Desejos</button>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 11 – Mapa do Site</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <ul>
+      PROPRIEDADE CSS  : text-indent
+      ──────────────────────────────────────
+      text-indent define o recuo da primeira linha de um bloco de texto
+      (ou do conteúdo de um elemento).
+      Valores positivos recuam para a direita.
+      Valores negativos recuam para a esquerda (útil em listas).
+
+      Aqui usamos text-indent nos itens filhos das listas
+      para criar a aparência de árvore hierárquica.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #f0f4f8;
+      padding: 60px 24px;
+      color: #1a202c;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; }
+
+    header {
+      margin-bottom: 48px;
+    }
+
+    .label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: #4a90d9;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #1a202c;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #718096;
+      font-size: 0.95rem;
+    }
+
+    /* Seção de cada área principal do site */
+    .section-block {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      border-left: 4px solid #4a90d9;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #2d3748;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .icon { font-size: 1.1rem; }
+
+    /* ★ TAG OBRIGATÓRIA: <ul> */
+    ul.sitemap {
+      list-style: none;
+    }
+
+    /* Nível 1 – páginas principais */
+    ul.sitemap > li {
+      margin-bottom: 6px;
+    }
+
+    ul.sitemap > li > a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem;
+      color: #4a90d9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    ul.sitemap > li > a:hover { text-decoration: underline; }
+
+    /* Nível 2 – subpáginas */
+    ul.sitemap ul {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    ul.sitemap ul li {
+      margin-bottom: 4px;
+      position: relative;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: text-indent
+         Recua o texto para criar a aparência de hierarquia */
+      text-indent: 20px;
+    }
+
+    ul.sitemap ul li::before {
+      content: '└─';
+      font-family: 'IBM Plex Mono', monospace;
+      color: #cbd5e0;
+      font-size: 0.8rem;
+      margin-right: 4px;
+    }
+
+    ul.sitemap ul li a {
+      font-size: 0.87rem;
+      color: #4a5568;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    ul.sitemap ul li a:hover { color: #4a90d9; text-decoration: underline; }
+
+    /* Nível 3 – sub-subpáginas */
+    ul.sitemap ul ul li {
+      text-indent: 40px;  /* ← mais recuo no nível 3 */
+    }
+
+    ul.sitemap ul ul li::before {
+      content: '  └─';
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      background: #ebf4ff;
+      color: #4a90d9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <p class="label">// EXERCÍCIO 11</p>
+      <h1>Mapa do Site</h1>
+      <p>Estrutura hierárquica de todas as páginas do projeto</p>
+    </header>
+
+    <!-- Bloco 1: Página Inicial -->
+    <div class="section-block">
+      <p class="section-title"><span class="icon">🏠</span> Início</p>
+      <!-- ★ TAG OBRIGATÓRIA: <ul> -->
+      <ul class="sitemap">
+        <li><a href="#">/ index.html</a>
+          <ul>
+            <li><a href="#">Sobre o Projeto</a></li>
+            <li><a href="#">Objetivos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bloco 2: Exercícios HTML/CSS -->
+    <div class="section-block">
+      <p class="section-title"><span class="icon">📄</span> Exercícios</p>
+      <ul class="sitemap">
+        <li><a href="#">/ exercicios/</a> <span class="tag-badge">15 páginas</span>
+          <ul>
+            <li><a href="#">ex01/ — Introdução</a>
+              <ul>
+                <li><a href="#">index.html</a></li>
+              </ul>
+            </li>
+            <li><a href="#">ex02/ — Perfil</a></li>
+            <li><a href="#">ex03/ — Portfólio</a></li>
+            <li><a href="#">ex04/ — Blog</a></li>
+            <li><a href="#">ex05/ — Contato</a></li>
+            <li><a href="#">ex06/ — FAQ</a></li>
+            <li><a href="#">ex07/ — Login</a></li>
+            <li><a href="#">ex08/ — Produto</a></li>
+            <li><a href="#">ex09/ — Lista de Tarefas</a></li>
+            <li><a href="#">ex10/ — Testemunhos</a></li>
+            <li><a href="#">ex11/ — Mapa do Site</a></li>
+            <li><a href="#">ex12/ — Galeria</a></li>
+            <li><a href="#">ex13/ — Promoções</a></li>
+            <li><a href="#">ex14/ — Equipe</a></li>
+            <li><a href="#">ex15/ — Lançamento</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bloco 3: Recursos -->
+    <div class="section-block">
+      <p class="section-title"><span class="icon">📁</span> Recursos</p>
+      <ul class="sitemap">
+        <li><a href="#">/ assets/</a>
+          <ul>
+            <li><a href="#">css/ — Folhas de estilo</a></li>
+            <li><a href="#">img/ — Imagens do projeto</a></li>
+            <li><a href="#">fonts/ — Fontes locais</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 7 – Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <input>
+      PROPRIEDADE CSS  : border
+      ──────────────────────────────────────
+      border é o atalho para definir borda de um elemento.
+      Sintaxe: border: espessura estilo cor;
+      Estilos possíveis: solid, dashed, dotted, double…
+      Exemplo: border: 2px solid #333;
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #0a0a0a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-box {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 4px;
+      padding: 48px 44px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: #00ff88;
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+    }
+
+    .brand span { color: #555; }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #888;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <input> com ★ PROPRIEDADE OBRIGATÓRIA: border */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      outline: none;
+      border-radius: 4px;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: border */
+      border: 2px solid #2a2a2a;
+
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: #00ff88;
+    }
+
+    input::placeholder { color: #444; }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .remember input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #00ff88;
+      /* border é aplicado; note que checkboxes têm comportamento diferente por browser */
+      border: 2px solid #444;
+    }
+
+    .forgot {
+      font-size: 0.82rem;
+      color: #00ff88;
+      text-decoration: none;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: #00ff88;
+      color: #0a0a0a;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-login:hover { background: #00e07a; }
+
+    .divider {
+      text-align: center;
+      color: #333;
+      font-size: 0.8rem;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 42%;
+      height: 1px;
+      background: #2a2a2a;
+    }
+    .divider::before { left: 0; }
+    .divider::after  { right: 0; }
+
+    .register-link {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .register-link a {
+      color: #00ff88;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+
+    <p class="brand">&lt;<span>dev</span>.web&gt;</p>
+    <h1>Bem-vindo de volta</h1>
+    <p class="subtitle">Entre com suas credenciais para continuar</p>
+
+    <div class="form-group">
+      <label for="usuario">Nome de usuário</label>
+      <!-- ★ TAG OBRIGATÓRIA: <input> -->
+      <input type="text" id="usuario" name="usuario" placeholder="seu_usuario" autocomplete="username"/>
+    </div>
+
+    <div class="form-group">
+      <label for="senha">Senha</label>
+      <!-- ★ TAG OBRIGATÓRIA: <input> -->
+      <input type="password" id="senha" name="senha" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+
+    <div class="options-row">
+      <label class="remember">
+        <input type="checkbox" name="remember"/> Lembrar-me
+      </label>
+      <a href="#" class="forgot">Esqueci a senha</a>
+    </div>
+
+    <button class="btn-login">Entrar →</button>
+
+    <div class="divider">ou</div>
+
+    <p class="register-link">Não tem conta? <a href="#">Registre-se</a></p>
+
+  </div>
+
+</body>
+</html>

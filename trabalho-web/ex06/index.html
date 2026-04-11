@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 6 – FAQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <details>
+      PROPRIEDADE CSS  : transition
+      ──────────────────────────────────────
+      <details> é uma tag HTML nativa de acordeão:
+        - <summary> é o título clicável
+        - o conteúdo abaixo do <summary> aparece/desaparece ao clicar
+        - quando aberto, o elemento recebe o atributo [open]
+
+      transition define uma animação suave entre estados CSS.
+      Sintaxe: transition: propriedade duração timing-function;
+      Exemplo: transition: background 0.3s ease;
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #f8fafc;
+      padding: 60px 20px;
+      color: #1e293b;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    header .chip {
+      display: inline-block;
+      background: #ede9fe;
+      color: #7c3aed;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 40px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    header p {
+      margin-top: 10px;
+      color: #64748b;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <details> */
+    details {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: transition */
+      transition: box-shadow 0.25s ease;
+    }
+
+    details:hover {
+      box-shadow: 0 4px 24px rgba(124,58,237,0.1);
+    }
+
+    details[open] {
+      border-color: #7c3aed;
+      box-shadow: 0 6px 28px rgba(124,58,237,0.15);
+    }
+
+    /* <summary> é o cabeçalho clicável */
+    summary {
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;   /* remove a seta padrão do navegador */
+      user-select: none;
+
+      /* transition no ícone e cor */
+      transition: color 0.25s ease;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    details[open] summary { color: #7c3aed; }
+
+    /* Ícone + / × animado */
+    .icon {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #94a3b8;
+      transition: transform 0.3s ease, color 0.25s ease;
+    }
+
+    details[open] .icon {
+      transform: rotate(45deg);
+      color: #7c3aed;
+    }
+
+    /* Conteúdo da resposta */
+    .answer {
+      padding: 0 24px 22px;
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .answer a {
+      color: #7c3aed;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <span class="chip">Exercício 06</span>
+      <h1>Perguntas Frequentes</h1>
+      <p>Clique em uma pergunta para expandir a resposta.</p>
+    </header>
+
+    <!-- ★ TAG OBRIGATÓRIA: <details> (com <summary> dentro) -->
+
+    <details open>
+      <summary>
+        O que é HTML?
+        <span class="icon">+</span>
+      </summary>
+      <p class="answer">
+        HTML (HyperText Markup Language) é a linguagem de marcação usada para
+        criar a estrutura de páginas web. Ela define os elementos da página,
+        como títulos, parágrafos, imagens e links, usando <em>tags</em> entre
+        sinais de menor e maior (&lt; &gt;).
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        O que é CSS?
+        <span class="icon">+</span>
+      </summary>
+      <p class="answer">
+        CSS (Cascading Style Sheets) é a linguagem usada para estilizar páginas
+        HTML. Com ela definimos cores, fontes, espaçamentos, animações e layouts.
+        O CSS é aplicado a elementos HTML através de seletores.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        Para que serve a tag &lt;details&gt;?
+        <span class="icon">+</span>
+      </summary>
+      <p class="answer">
+        A tag <code>&lt;details&gt;</code> cria um widget de divulgação nativo do HTML
+        (acordeão). O conteúdo fica oculto até o usuário clicar no
+        <code>&lt;summary&gt;</code> — o título clicável. Não precisa de JavaScript!
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        O que faz a propriedade <code>transition</code>?
+        <span class="icon">+</span>
+      </summary>
+      <p class="answer">
+        A propriedade <code>transition</code> instrui o navegador a animar
+        suavemente as mudanças de estilo CSS. Você define qual propriedade
+        animar, a duração e a curva de velocidade (ease, linear, etc.).
+        Assim, ao passar o mouse ou abrir um detalhe, a mudança não é abrupta.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        Como entregar o trabalho?
+        <span class="icon">+</span>
+      </summary>
+      <p class="answer">
+        A entrega será via Moodle, na forma de um link para um repositório
+        no GitHub contendo todos os exercícios separados em pastas individuais
+        (ex01, ex02, …, ex15). A data de entrega e apresentação é
+        <strong>10/04/2026</strong>.
+      </p>
+    </details>
+
+  </div>
+</body>
+</html>

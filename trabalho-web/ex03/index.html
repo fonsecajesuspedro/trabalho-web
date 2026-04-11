@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 3 – Portfólio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /*
+      TAG OBRIGATÓRIA  : <div>
+      PROPRIEDADE CSS  : grid
+      ──────────────────────────────────────
+      display: grid transforma um elemento em um contêiner de grade.
+      Com grid-template-columns definimos quantas colunas existem
+      e qual o tamanho de cada uma.
+      repeat(auto-fill, minmax(260px,1fr)) cria colunas automáticas
+      que se adaptam ao tamanho da tela.
+    */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      min-height: 100vh;
+      padding: 60px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    header h1 em {
+      color: #a3ff47;
+      font-style: normal;
+    }
+
+    header p {
+      color: #888;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <div> com ★ PROPRIEDADE OBRIGATÓRIA: grid */
+    .grid-container {
+      /* ★ PROPRIEDADE OBRIGATÓRIA: grid */
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Card individual de cada projeto */
+    .card {
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #a3ff47;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a3ff47;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* Card em destaque ocupa 2 colunas */
+    .card.featured {
+      grid-column: span 2;
+    }
+
+    .card.featured .card-thumb {
+      height: 220px;
+    }
+
+    @media (max-width: 640px) {
+      .card.featured { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Meu <em>Portfólio</em></h1>
+    <p>Uma coleção dos exercícios desenvolvidos durante o curso</p>
+  </header>
+
+  <!-- ★ TAG OBRIGATÓRIA: <div> com display: grid -->
+  <div class="grid-container">
+
+    <div class="card featured">
+      <img class="card-thumb" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=70" alt="Introdução"/>
+      <div class="card-body">
+        <p class="card-tag">HTML · CSS</p>
+        <h2 class="card-title">Ex 01 — Página de Introdução</h2>
+        <p class="card-desc">background-image com gradiente overlay e título h1 em destaque.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="card-thumb" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&q=70" alt="Perfil"/>
+      <div class="card-body">
+        <p class="card-tag">img · border-radius</p>
+        <h2 class="card-title">Ex 02 — Perfil</h2>
+        <p class="card-desc">Avatar circular com border-radius: 50% e links sociais.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="card-thumb" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&q=70" alt="Blog"/>
+      <div class="card-body">
+        <p class="card-tag">ul · list-style</p>
+        <h2 class="card-title">Ex 04 — Blog</h2>
+        <p class="card-desc">Lista de posts estilizada com list-style personalizado.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="card-thumb" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=70" alt="Contato"/>
+      <div class="card-body">
+        <p class="card-tag">form · box-shadow</p>
+        <h2 class="card-title">Ex 05 — Contato</h2>
+        <p class="card-desc">Formulário com sombra suave usando box-shadow.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="card-thumb" src="https://images.unsplash.com/photo-1523475496153-3f4e5be8a1f5?w=400&q=70" alt="Produto"/>
+      <div class="card-body">
+        <p class="card-tag">button · box-sizing</p>
+        <h2 class="card-title">Ex 08 — Produto</h2>
+        <p class="card-desc">Página de produto com botão de compra estilizado.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="card-thumb" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=70" alt="Galeria"/>
+      <div class="card-body">
+        <p class="card-tag">figure · display</p>
+        <h2 class="card-title">Ex 12 — Galeria</h2>
+        <p class="card-desc">Galeria de fotos com miniaturas expansíveis.</p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

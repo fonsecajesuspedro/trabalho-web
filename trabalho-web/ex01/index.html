@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercício 1 – Página de Introdução</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Reset básico ── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /*
+      TAG OBRIGATÓRIA  : <h1>
+      PROPRIEDADE CSS  : background-image
+      ──────────────────────────────────────
+      background-image coloca uma imagem (ou gradiente) como fundo de um elemento.
+      Aqui usamos dois recursos:
+        1) no <body>    → foto de paisagem vinda do Unsplash (URL externa)
+        2) no .overlay  → gradiente escuro por cima para o texto ficar legível
+    */
+
+    body {
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* ★ PROPRIEDADE OBRIGATÓRIA: background-image */
+      background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Camada semi-transparente sobre a foto */
+    .overlay {
+      background-image: linear-gradient(135deg, rgba(10,10,30,0.85), rgba(0,80,120,0.75));
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      max-width: 760px;
+      text-align: center;
+      color: #fff;
+      animation: fadeUp 1s ease both;
+    }
+
+    /* ★ TAG OBRIGATÓRIA: <h1> */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    h1 span {
+      color: #4dd8ff;
+    }
+
+    p {
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.88);
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(77,216,255,0.15);
+      border: 1px solid rgba(77,216,255,0.4);
+      color: #4dd8ff;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+    }
+
+    /* Linha decorativa */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #4dd8ff;
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="card">
+      <span class="badge">Exercício 01</span>
+
+      <!-- ★ TAG OBRIGATÓRIA: <h1> -->
+      <h1>Bem-vindo ao mundo do <span>Desenvolvimento Web</span></h1>
+
+      <div class="divider"></div>
+
+      <p>
+        HTML e CSS são os pilares de toda página na internet.
+        Com HTML estruturamos o conteúdo — títulos, parágrafos, imagens —
+        e com CSS definimos a aparência: cores, fontes, espaçamentos e fundos.
+        Juntos, eles transformam texto simples em experiências visuais ricas.
+      </p>
+
+      <p>
+        Nesta página você vê a propriedade <strong>background-image</strong> em ação:
+        ela aplica uma fotografia real como plano de fundo do site,
+        com um gradiente sobreposto para garantir boa leitura do texto.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
