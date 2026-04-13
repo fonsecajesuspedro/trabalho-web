@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ</title>
+
+  <!-- fonte limpa e moderna para o texto das perguntas -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #f8fafc;
+      padding: 60px 20px;
+      color: #1e293b;
+    }
+
+    /* centraliza e limita a largura do conteúdo */
+    .container { max-width: 680px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header h1 { font-size: 2.4rem; font-weight: 800; }
+    header p  { margin-top: 8px; color: #64748b; }
+
+    /* tag details é um acordeão nativo do HTML
+       não precisa de JavaScript para abrir e fechar
+       transition anima suavemente a sombra ao passar o mouse */
+    details {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.25s ease; /* animação suave na sombra */
+    }
+
+    /* sombra roxa fraca ao passar o mouse */
+    details:hover {
+      box-shadow: 0 4px 20px rgba(124,58,237,0.1);
+    }
+
+    /* quando o details está aberto, borda e sombra ficam roxas */
+    details[open] {
+      border-color: #7c3aed;
+      box-shadow: 0 6px 24px rgba(124,58,237,0.14);
+    }
+
+    /* summary é a parte clicável do details — o título da pergunta */
+    summary {
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;    /* remove a seta padrão do navegador */
+      user-select: none;   /* impede selecionar o texto ao clicar */
+      transition: color 0.25s ease;
+    }
+
+    /* remove a setinha padrão no Chrome/Safari */
+    summary::-webkit-details-marker { display: none; }
+
+    /* quando aberto o texto do summary fica roxo */
+    details[open] summary { color: #7c3aed; }
+
+    /* ícone de + que vira × ao abrir */
+    .icone {
+      font-size: 1.3rem;
+      color: #94a3b8;
+      transition: transform 0.3s ease, color 0.25s ease;
+    }
+
+    /* ao abrir, gira 45 graus transformando + em × */
+    details[open] .icone {
+      transform: rotate(45deg);
+      color: #7c3aed;
+    }
+
+    /* texto da resposta, aparece quando o details está aberto */
+    .resposta {
+      padding: 0 22px 20px;
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      border-top: 1px solid #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Perguntas Frequentes</h1>
+      <p>Clique em uma pergunta para ver a resposta</p>
+    </header>
+
+    <!-- details é a tag de acordeão nativa do HTML
+         o atributo "open" deixa ela aberta por padrão -->
+    <details open>
+      <summary>
+        O que é HTML?
+        <span class="icone">+</span>
+      </summary>
+      <!-- conteúdo que aparece ao expandir -->
+      <p class="resposta">
+        HTML (HyperText Markup Language) é a linguagem que estrutura o conteúdo
+        de páginas web. Com tags como &lt;h1&gt;, &lt;p&gt; e &lt;img&gt;
+        dizemos ao navegador o que cada parte da página representa.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        O que é CSS?
+        <span class="icone">+</span>
+      </summary>
+      <p class="resposta">
+        CSS (Cascading Style Sheets) é a linguagem de estilos. É ela que
+        define cores, fontes, tamanhos e posições dos elementos HTML.
+        Sem CSS, as páginas seriam só texto preto em fundo branco.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        Para que serve a tag &lt;details&gt;?
+        <span class="icone">+</span>
+      </summary>
+      <p class="resposta">
+        A tag &lt;details&gt; cria um bloco que pode ser expandido ou recolhido
+        pelo usuário sem precisar de JavaScript. O &lt;summary&gt; é o título
+        clicável e o restante do conteúdo fica oculto até o clique.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        O que faz a propriedade transition?
+        <span class="icone">+</span>
+      </summary>
+      <p class="resposta">
+        A propriedade transition faz com que mudanças de estilo CSS aconteçam
+        de forma suave e animada, em vez de aparecerem de repente.
+        Você define qual propriedade animar e por quanto tempo.
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        Como entregar o trabalho?
+        <span class="icone">+</span>
+      </summary>
+      <p class="resposta">
+        A entrega é feita via Moodle com o link do repositório GitHub,
+        contendo os 15 exercícios em pastas separadas (ex01 a ex15).
+        A data é <strong>10/04/2026</strong>.
+      </p>
+    </details>
+
+  </div>
+</body>
+</html>

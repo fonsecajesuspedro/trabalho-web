@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Página de Introdução</title>
+
+  <!-- importo a fonte do Google Fonts para deixar o texto mais bonito -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* zero margem e padding de todos os elementos pra não ter espaço indesejado */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* background-image coloca uma foto como fundo da página inteira */
+      background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80');
+      background-size: cover;       /* a foto cobre toda a tela */
+      background-position: center;  /* centraliza a foto */
+      background-attachment: fixed; /* a foto fica parada enquanto rola a página */
+    }
+
+    /* essa div coloca um gradiente escuro por cima da foto
+       assim o texto branco fica legível */
+    .overlay {
+      background-image: linear-gradient(135deg, rgba(10,10,30,0.85), rgba(0,80,120,0.75));
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* caixa central que contém o título e os parágrafos */
+    .conteudo {
+      max-width: 760px;
+      text-align: center;
+      color: #fff;
+      animation: aparecer 1s ease both; /* entra com animação suave ao carregar */
+    }
+
+    /* estilo do título principal h1 */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem); /* tamanho se adapta ao tamanho da tela */
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5); /* sombra sutil no texto */
+    }
+
+    /* a palavra destacada dentro do h1 fica azul clara */
+    h1 span { color: #4dd8ff; }
+
+    /* estilo dos parágrafos de texto */
+    p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.88);
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    /* linha decorativa azul entre o título e o texto */
+    .linha {
+      width: 60px;
+      height: 3px;
+      background: #4dd8ff;
+      margin: 24px auto;
+      border-radius: 2px;
+    }
+
+    /* animação que faz o conteúdo subir suavemente ao entrar na tela */
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="conteudo">
+
+      <!-- h1 é o título mais importante da página, só deve existir um por página -->
+      <h1>Bem-vindo ao <span>Desenvolvimento Web</span></h1>
+
+      <!-- linha decorativa separando o título do texto -->
+      <div class="linha"></div>
+
+      <!-- parágrafo explicando o que é HTML e CSS -->
+      <p>
+        HTML e CSS são a base de qualquer página na internet.
+        Com HTML criamos a estrutura — títulos, parágrafos e imagens.
+        Com CSS definimos como tudo aparece: cores, fontes e fundos.
+      </p>
+
+      <!-- parágrafo explicando a propriedade usada neste exercício -->
+      <p>
+        O fundo desta página usa <strong>background-image</strong> com uma foto
+        real e um gradiente escuro por cima para o texto ficar legível.
+      </p>
+
+    </div>
+  </div>
+</body>
+</html>

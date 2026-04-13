@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Página de Produto</title>
+
+  <!-- Fraunces para títulos elegantes, Mulish para o restante -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* box-sizing: border-box faz com que padding e border
+       sejam contados dentro da largura declarada
+       sem isso um elemento de 100% de largura com padding
+       ficaria maior que o container e quebraria o layout */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      background: #fdf6ee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* card do produto dividido em duas colunas: foto e informações */
+    .produto {
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      max-width: 880px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.09);
+    }
+
+    /* em telas pequenas empilha as colunas uma abaixo da outra */
+    @media (max-width: 600px) {
+      .produto { grid-template-columns: 1fr; }
+    }
+
+    /* coluna da esquerda com fundo creme e a foto do produto */
+    .col-foto {
+      background: #f5e6d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      position: relative;
+    }
+
+    .col-foto img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 16px;
+      object-fit: cover;
+      aspect-ratio: 1;
+    }
+
+    /* etiqueta "Novo" no canto superior esquerdo da foto */
+    .novidade {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      background: #d4521a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+
+    /* coluna da direita com todas as informações do produto */
+    .col-info {
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* categoria em laranja acima do título */
+    .categoria {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d4521a;
+      font-weight: 700;
+    }
+
+    /* nome do produto em fonte serifada grande */
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    /* linha com o preço atual e o preço antigo lado a lado */
+    .precos { display: flex; align-items: baseline; gap: 10px; }
+
+    /* preço em destaque em laranja */
+    .preco-novo {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d4521a;
+    }
+
+    /* preço antigo riscado em cinza */
+    .preco-velho { font-size: 1rem; color: #bbb; text-decoration: line-through; }
+
+    /* estrelas de avaliação em amarelo */
+    .estrelas { color: #f59e0b; letter-spacing: 2px; }
+
+    /* texto de descrição do produto */
+    .descricao { font-size: 0.93rem; color: #666; line-height: 1.7; }
+
+    /* botão principal de compra
+       box-sizing: border-box garante que o padding não estoure a largura */
+    button.comprar {
+      width: 100%;
+      padding: 15px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Mulish', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: background 0.2s;
+    }
+
+    button.comprar:hover { background: #333; }
+
+    /* botão secundário de favoritar, com borda e fundo transparente */
+    button.favoritar {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      color: #1a1a1a;
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 2px solid #e0d5c8;
+      border-radius: 14px;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+
+    button.favoritar:hover { border-color: #1a1a1a; }
+  </style>
+</head>
+<body>
+
+  <div class="produto">
+
+    <!-- coluna esquerda: imagem do produto -->
+    <div class="col-foto">
+      <span class="novidade">Novo</span>
+      <!-- foto do produto carregada de URL externa -->
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"
+        alt="Relógio"
+      />
+    </div>
+
+    <!-- coluna direita: informações e botões -->
+    <div class="col-info">
+
+      <!-- categoria do produto -->
+      <p class="categoria">Acessórios · Relógios</p>
+
+      <!-- nome do produto -->
+      <h1>Relógio Clássico Minimalista</h1>
+
+      <!-- preço atual e preço antigo -->
+      <div class="precos">
+        <span class="preco-novo">R$ 349,90</span>
+        <span class="preco-velho">R$ 499,90</span>
+      </div>
+
+      <!-- avaliação por estrelas e número de reviews -->
+      <div>
+        <span class="estrelas">★★★★★</span>
+        <span style="font-size:0.82rem;color:#999;margin-left:6px;">(128 avaliações)</span>
+      </div>
+
+      <!-- descrição curta do produto -->
+      <p class="descricao">
+        Pulseira em couro legítimo, caixa em aço inoxidável.
+        Resistente à água até 50 metros, movimento de quartzo japonês
+        e garantia de 2 anos.
+      </p>
+
+      <!-- botão de compra: tag button com box-sizing aplicado -->
+      <button class="comprar">🛒 Comprar agora</button>
+
+      <!-- botão secundário para lista de desejos -->
+      <button class="favoritar">♡ Adicionar à lista de desejos</button>
+
+    </div>
+  </div>
+
+</body>
+</html>

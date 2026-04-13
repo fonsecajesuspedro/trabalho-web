@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lista de Tarefas</title>
+
+  <!-- fonte Poppins para um visual limpo e moderno -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #eef2ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    /* card branco centralizado com sombra roxa suave */
+    .app {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 30px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 16px 60px rgba(99,102,241,0.14);
+    }
+
+    .app h1 { font-size: 1.6rem; font-weight: 700; color: #1e1b4b; }
+
+    /* texto que mostra quantas tarefas estão concluídas */
+    .contador { font-size: 0.8rem; color: #a5b4fc; margin-top: 4px; margin-bottom: 22px; }
+
+    /* linha com o campo de texto e o botão de adicionar */
+    .adicionar { display: flex; gap: 8px; margin-bottom: 20px; }
+
+    .adicionar input[type="text"] {
+      flex: 1;
+      padding: 11px 14px;
+      border: 2px solid #e0e7ff;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .adicionar input:focus { border-color: #6366f1; }
+
+    /* botão + para adicionar nova tarefa */
+    .btn-add {
+      padding: 11px 18px;
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover { background: #4f46e5; }
+
+    /* container das tarefas em coluna */
+    .lista { display: flex; flex-direction: column; gap: 8px; }
+
+    /* cada tarefa individual */
+    .tarefa {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8faff;
+      border: 1px solid #e0e7ff;
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    /* tarefa concluída fica mais transparente */
+    .tarefa.feita { opacity: 0.5; }
+
+    /* checkbox para marcar a tarefa como feita
+       accent-color muda a cor do checkmark */
+    .tarefa input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #6366f1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* texto da tarefa ocupa o espaço restante */
+    .texto { flex: 1; font-size: 0.92rem; color: #374151; }
+
+    /* quando a tarefa está feita o texto fica riscado
+       text-decoration: line-through é a propriedade obrigatória deste exercício */
+    .tarefa.feita .texto {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    /* botão de lixeira para excluir a tarefa */
+    .btn-excluir {
+      background: none;
+      border: none;
+      color: #fca5a5;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      transition: color 0.2s;
+    }
+
+    .btn-excluir:hover { color: #ef4444; }
+
+    /* rodapé com contador de pendentes e botão de limpar */
+    .rodape {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e0e7ff;
+      font-size: 0.8rem;
+      color: #a5b4fc;
+    }
+
+    .btn-limpar {
+      background: none;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      color: #ef4444;
+      cursor: pointer;
+    }
+
+    .btn-limpar:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- título e contador de progresso -->
+    <h1>📝 Minhas Tarefas</h1>
+    <p class="contador" id="contador">0 de 0 concluídas</p>
+
+    <!-- campo para digitar nova tarefa e botão de adicionar -->
+    <div class="adicionar">
+      <!-- input type="text" para digitar o nome da tarefa -->
+      <input type="text" id="nova-tarefa" placeholder="Nova tarefa..."/>
+      <button class="btn-add" onclick="adicionar()">+</button>
+    </div>
+
+    <!-- lista de tarefas gerada pelo JavaScript abaixo -->
+    <div class="lista" id="lista"></div>
+
+    <!-- rodapé com pendências e botão de limpar concluídas -->
+    <div class="rodape">
+      <span id="pendentes">Nenhuma tarefa</span>
+      <button class="btn-limpar" onclick="limparFeitas()">Limpar concluídas</button>
+    </div>
+
+  </div>
+
+  <script>
+    // lista inicial de tarefas de exemplo
+    let tarefas = [
+      { id: 1, texto: "Criar exercício 01 – Introdução", feita: true },
+      { id: 2, texto: "Criar exercício 02 – Perfil", feita: true },
+      { id: 3, texto: "Criar exercício 03 – Portfólio", feita: false },
+      { id: 4, texto: "Subir arquivos no GitHub", feita: false },
+      { id: 5, texto: "Estudar para a apresentação", feita: false }
+    ];
+
+    // função que desenha as tarefas na tela
+    function renderizar() {
+      const lista = document.getElementById('lista');
+      lista.innerHTML = '';
+
+      tarefas.forEach(t => {
+        const item = document.createElement('div');
+        // se a tarefa estiver feita, adiciona a classe "feita" que risca o texto
+        item.className = 'tarefa' + (t.feita ? ' feita' : '');
+        item.innerHTML = `
+          <input type="checkbox" ${t.feita ? 'checked' : ''} onchange="alternar(${t.id})"/>
+          <span class="texto">${t.texto}</span>
+          <button class="btn-excluir" onclick="excluir(${t.id})">🗑</button>
+        `;
+        lista.appendChild(item);
+      });
+
+      // atualiza os textos de contador e pendências
+      const feitas = tarefas.filter(t => t.feita).length;
+      const total  = tarefas.length;
+      document.getElementById('contador').textContent = `${feitas} de ${total} concluídas`;
+      const pendentes = total - feitas;
+      document.getElementById('pendentes').textContent =
+        pendentes === 0 ? 'Tudo feito! 🎉' : `${pendentes} pendente${pendentes > 1 ? 's' : ''}`;
+    }
+
+    // adiciona uma nova tarefa à lista
+    function adicionar() {
+      const campo = document.getElementById('nova-tarefa');
+      const texto = campo.value.trim();
+      if (!texto) return;
+      tarefas.push({ id: Date.now(), texto, feita: false });
+      campo.value = '';
+      renderizar();
+    }
+
+    // marca ou desmarca uma tarefa como feita
+    function alternar(id) {
+      tarefas = tarefas.map(t => t.id === id ? { ...t, feita: !t.feita } : t);
+      renderizar();
+    }
+
+    // remove uma tarefa da lista
+    function excluir(id) {
+      tarefas = tarefas.filter(t => t.id !== id);
+      renderizar();
+    }
+
+    // remove todas as tarefas já concluídas
+    function limparFeitas() {
+      tarefas = tarefas.filter(t => !t.feita);
+      renderizar();
+    }
+
+    // permite adicionar tarefa pressionando Enter
+    document.getElementById('nova-tarefa')
+      .addEventListener('keydown', e => { if (e.key === 'Enter') adicionar(); });
+
+    // desenha a lista ao carregar a página
+    renderizar();
+  </script>
+
+</body>
+</html>

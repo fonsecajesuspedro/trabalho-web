@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog</title>
+
+  <!-- fonte serifada para dar cara de blog de leitura -->
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* fundo levemente creme para dar sensação de papel -->
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #faf7f2;
+      color: #2c2c2c;
+      padding: 60px 20px;
+    }
+
+    /* limita a largura do conteúdo e centraliza na tela */
+    .container { max-width: 740px; margin: 0 auto; }
+
+    /* cabeçalho do blog com linha embaixo */
+    .cabecalho {
+      border-bottom: 3px solid #2c2c2c;
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+    }
+
+    .cabecalho h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* uso list-style: none para remover os bolinhas padrão da lista
+       e depois crio um marcador personalizado com ::before */
+    ul.posts {
+      list-style: none;
+    }
+
+    /* cada item da lista é um post do blog */
+    ul.posts li {
+      border-bottom: 1px solid #e0d9cf;
+      padding: 32px 0;
+    }
+
+    ul.posts li:first-child { padding-top: 0; }
+
+    /* marcador personalizado com uma seta em vez do bullet padrão */
+    ul.posts li::before {
+      content: '▸';
+      color: #b5651d;
+      margin-right: 6px;
+    }
+
+    /* linha com data e categoria do post */
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* data em cinza claro */
+    .data { font-size: 0.8rem; color: #999; }
+
+    /* etiqueta de categoria com fundo escuro */
+    .tag {
+      font-size: 0.7rem;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* título de cada post em fonte serifada */
+    .titulo-post {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    /* resumo do post em cinza médio */
+    .resumo {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    /* link para ler o post completo */
+    .ler-mais {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #b5651d;
+      text-decoration: none;
+    }
+
+    .ler-mais:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- cabeçalho com o nome do blog -->
+    <div class="cabecalho">
+      <h1>Blog de Programação Web</h1>
+    </div>
+
+    <!-- lista de posts usando a tag ul
+         list-style: none remove os bullets padrão -->
+    <ul class="posts">
+
+      <!-- cada li representa um post do blog -->
+      <li>
+        <div class="meta">
+          <span class="data">10 de abril de 2026</span>
+          <span class="tag">HTML</span>
+        </div>
+        <h2 class="titulo-post">O que é HTML e para que serve?</h2>
+        <p class="resumo">
+          HTML é a linguagem que estrutura o conteúdo de toda página na web.
+          Tags, atributos, semântica — tudo começa aqui.
+        </p>
+        <a href="#" class="ler-mais">Ler mais →</a>
+      </li>
+
+      <li>
+        <div class="meta">
+          <span class="data">08 de abril de 2026</span>
+          <span class="tag">CSS</span>
+        </div>
+        <h2 class="titulo-post">Grid ou Flexbox: qual usar?</h2>
+        <p class="resumo">
+          Grid é ideal para layouts em duas dimensões. Flexbox resolve
+          alinhamentos em uma única direção. Os dois juntos são imbatíveis.
+        </p>
+        <a href="#" class="ler-mais">Ler mais →</a>
+      </li>
+
+      <li>
+        <div class="meta">
+          <span class="data">05 de abril de 2026</span>
+          <span class="tag">Design</span>
+        </div>
+        <h2 class="titulo-post">Como escolher cores para o seu site</h2>
+        <p class="resumo">
+          A cor transmite emoção antes de qualquer palavra.
+          Aprenda a montar uma paleta equilibrada e consistente.
+        </p>
+        <a href="#" class="ler-mais">Ler mais →</a>
+      </li>
+
+      <li>
+        <div class="meta">
+          <span class="data">01 de abril de 2026</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <h2 class="titulo-post">Primeiros passos com JavaScript</h2>
+        <p class="resumo">
+          Depois de HTML e CSS, o JavaScript dá vida às páginas.
+          Cliques, animações e dados em tempo real — tudo com JS.
+        </p>
+        <a href="#" class="ler-mais">Ler mais →</a>
+      </li>
+
+    </ul>
+
+  </div>
+</body>
+</html>

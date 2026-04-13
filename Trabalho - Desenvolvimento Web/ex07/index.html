@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+
+  <!-- Space Mono para o visual de terminal, Space Grotesk para o texto geral -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* fundo quase preto para visual de terminal/dev */
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #0a0a0a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* caixa de login centralizada */
+    .caixa {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    /* nome da marca em estilo de código */
+    .marca {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: #00ff88;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    .marca span { color: #555; }
+
+    h1 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .subtitulo { font-size: 0.85rem; color: #555; margin-bottom: 28px; }
+
+    /* espaçamento entre cada campo */
+    .grupo { margin-bottom: 16px; }
+
+    /* rótulo acima de cada campo */
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #888;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    /* campos de texto com borda visível
+       a propriedade border define espessura, estilo e cor da borda */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      outline: none;
+      border: 2px solid #2a2a2a; /* borda cinza escura por padrão */
+      transition: border-color 0.2s;
+    }
+
+    /* ao focar no campo a borda muda para verde neon */
+    input:focus { border-color: #00ff88; }
+
+    /* texto placeholder em cinza escuro */
+    input::placeholder { color: #444; }
+
+    /* linha com checkbox e link de "esqueci a senha" */
+    .opcoes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .lembrar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: #666;
+    }
+
+    /* checkbox pequeno com cor personalizada */
+    .lembrar input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #00ff88;
+    }
+
+    .esqueci { font-size: 0.8rem; color: #00ff88; text-decoration: none; }
+
+    /* botão principal de entrar com fundo verde neon */
+    .btn-entrar {
+      width: 100%;
+      padding: 13px;
+      background: #00ff88;
+      color: #0a0a0a;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-entrar:hover { background: #00e07a; }
+
+    /* linha separadora com traços nos lados */
+    .separador {
+      text-align: center;
+      color: #333;
+      font-size: 0.78rem;
+      margin: 18px 0;
+      position: relative;
+    }
+
+    .separador::before, .separador::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 43%;
+      height: 1px;
+      background: #2a2a2a;
+    }
+
+    .separador::before { left: 0; }
+    .separador::after  { right: 0; }
+
+    /* texto de cadastro no final */
+    .cadastro { text-align: center; font-size: 0.83rem; color: #555; }
+    .cadastro a { color: #00ff88; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <div class="caixa">
+
+    <!-- nome estilizado da aplicação -->
+    <p class="marca">&lt;<span>dev</span>.web&gt;</p>
+
+    <h1>Bem-vindo de volta</h1>
+    <p class="subtitulo">Insira suas credenciais para entrar</p>
+
+    <!-- campo de nome de usuário
+         type="text" aceita qualquer texto -->
+    <div class="grupo">
+      <label for="usuario">Nome de usuário</label>
+      <input type="text" id="usuario" name="usuario" placeholder="seu_usuario" autocomplete="username"/>
+    </div>
+
+    <!-- campo de senha
+         type="password" esconde os caracteres digitados -->
+    <div class="grupo">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+
+    <!-- checkbox de "lembrar" e link de recuperação de senha -->
+    <div class="opcoes">
+      <label class="lembrar">
+        <input type="checkbox" name="lembrar"/> Lembrar-me
+      </label>
+      <a href="#" class="esqueci">Esqueci a senha</a>
+    </div>
+
+    <!-- botão de entrar -->
+    <button class="btn-entrar">Entrar →</button>
+
+    <div class="separador">ou</div>
+
+    <!-- link para cadastro de nova conta -->
+    <p class="cadastro">Não tem conta? <a href="#">Cadastre-se</a></p>
+
+  </div>
+
+</body>
+</html>

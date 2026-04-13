@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa do Site</title>
+
+  <!-- IBM Plex Mono para o visual de estrutura de pastas -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #f0f4f8;
+      padding: 60px 24px;
+      color: #1a202c;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    header { margin-bottom: 40px; }
+
+    header h1 { font-size: 2.2rem; font-weight: 600; color: #1a202c; }
+    header p  { margin-top: 6px; color: #718096; font-size: 0.93rem; }
+
+    /* cada bloco representa uma seção do site */
+    .bloco {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      border-left: 4px solid #4a90d9; /* faixa azul na esquerda */
+    }
+
+    .titulo-bloco {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #2d3748;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* remove os bullets padrão da lista
+       vou criar o visual de hierarquia com text-indent e ::before */
+    ul.mapa { list-style: none; }
+
+    /* itens de primeiro nível: links das páginas principais */
+    ul.mapa > li { margin-bottom: 4px; }
+
+    ul.mapa > li > a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem;
+      color: #4a90d9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    ul.mapa > li > a:hover { text-decoration: underline; }
+
+    /* sublista das subpáginas */
+    ul.mapa ul { list-style: none; margin-top: 4px; }
+
+    /* text-indent recua os itens filho para criar a hierarquia visual
+       como se fossem pastas dentro de pastas */
+    ul.mapa ul li {
+      margin-bottom: 3px;
+      text-indent: 20px; /* empurra o texto para a direita */
+    }
+
+    /* símbolo de "galho" de árvore antes de cada item filho */
+    ul.mapa ul li::before {
+      content: '└─';
+      font-family: 'IBM Plex Mono', monospace;
+      color: #cbd5e0;
+      font-size: 0.78rem;
+      margin-right: 4px;
+    }
+
+    ul.mapa ul li a {
+      font-size: 0.85rem;
+      color: #4a5568;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    ul.mapa ul li a:hover { color: #4a90d9; text-decoration: underline; }
+
+    /* terceiro nível recua ainda mais para indicar mais profundidade */
+    ul.mapa ul ul li { text-indent: 40px; }
+    ul.mapa ul ul li::before { content: '  └─'; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- cabeçalho da página -->
+    <header>
+      <h1>Mapa do Site</h1>
+      <p>Estrutura completa das páginas do projeto</p>
+    </header>
+
+    <!-- bloco da página inicial -->
+    <div class="bloco">
+      <p class="titulo-bloco">🏠 Início</p>
+      <!-- ul com list-style: none e text-indent para criar hierarquia -->
+      <ul class="mapa">
+        <li><a href="#">/ index.html</a>
+          <ul>
+            <!-- subpáginas recuadas com text-indent -->
+            <li><a href="#">Sobre o projeto</a></li>
+            <li><a href="#">Objetivos do curso</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- bloco com todos os exercícios -->
+    <div class="bloco">
+      <p class="titulo-bloco">📄 Exercícios</p>
+      <ul class="mapa">
+        <li><a href="#">/ exercicios/</a>
+          <ul>
+            <!-- cada pasta de exercício como subitem -->
+            <li><a href="#">ex01/ — Introdução</a>
+              <ul>
+                <!-- arquivo dentro da pasta, terceiro nível -->
+                <li><a href="#">index.html</a></li>
+              </ul>
+            </li>
+            <li><a href="#">ex02/ — Perfil</a></li>
+            <li><a href="#">ex03/ — Portfólio</a></li>
+            <li><a href="#">ex04/ — Blog</a></li>
+            <li><a href="#">ex05/ — Contato</a></li>
+            <li><a href="#">ex06/ — FAQ</a></li>
+            <li><a href="#">ex07/ — Login</a></li>
+            <li><a href="#">ex08/ — Produto</a></li>
+            <li><a href="#">ex09/ — Lista de Tarefas</a></li>
+            <li><a href="#">ex10/ — Testemunhos</a></li>
+            <li><a href="#">ex11/ — Mapa do Site</a></li>
+            <li><a href="#">ex12/ — Galeria</a></li>
+            <li><a href="#">ex13/ — Promoções</a></li>
+            <li><a href="#">ex14/ — Equipe</a></li>
+            <li><a href="#">ex15/ — Lançamento</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- bloco de arquivos de recursos -->
+    <div class="bloco">
+      <p class="titulo-bloco">📁 Recursos</p>
+      <ul class="mapa">
+        <li><a href="#">/ assets/</a>
+          <ul>
+            <li><a href="#">css/</a></li>
+            <li><a href="#">img/</a></li>
+            <li><a href="#">fonts/</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

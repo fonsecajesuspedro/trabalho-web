@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galeria de Fotos</title>
+
+  <!-- Raleway para dar um toque editorial à galeria -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #111;
+      color: #fff;
+      padding: 60px 24px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { font-size: 2.2rem; font-weight: 700; }
+    header p  { color: #888; margin-top: 6px; }
+
+    /* grade responsiva de miniaturas */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    /* figure agrupa a imagem e sua legenda figcaption
+       é a tag semântica correta para isso
+       display: flex organiza imagem e legenda em coluna vertical */
+    figure {
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1a1a1a;
+      display: flex;          /* propriedade obrigatória: display */
+      flex-direction: column; /* empilha imagem e legenda verticalmente */
+      transition: transform 0.25s;
+    }
+
+    /* ao passar o mouse a foto cresce levemente */
+    figure:hover { transform: scale(1.03); }
+
+    /* a imagem dentro do figure ocupa toda a largura */
+    figure img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.3s;
+    }
+
+    /* ao passar o mouse a foto escurece um pouco */
+    figure:hover img { filter: brightness(0.7); }
+
+    /* legenda da foto abaixo da imagem */
+    figcaption {
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      color: #ccc;
+      background: #1a1a1a;
+    }
+
+    figcaption strong {
+      display: block;
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    /* lightbox é o modal que abre a foto em tela cheia
+       começa oculto com display: none */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: none;           /* oculto por padrão */
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    /* quando a classe "aberto" é adicionada, muda para display: flex e aparece */
+    .lightbox.aberto { display: flex; }
+
+    .lightbox-conteudo { max-width: 840px; width: 100%; }
+
+    .lightbox img { width: 100%; border-radius: 12px; display: block; }
+
+    .lightbox figcaption {
+      background: transparent;
+      text-align: center;
+      padding: 14px 0 0;
+      font-size: 0.95rem;
+    }
+
+    /* botão para fechar o lightbox */
+    .btn-fechar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Galeria de Fotos</h1>
+      <p>Clique para ampliar</p>
+    </header>
+
+    <!-- grade de miniaturas -->
+    <div class="galeria">
+
+      <!-- cada figure contém uma imagem e sua legenda
+           ao clicar chama a função que abre o lightbox -->
+      <figure onclick="abrir('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80','Montanha ao Amanhecer','Paisagem natural')">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=70" alt="Montanha"/>
+        <!-- figcaption é a legenda associada à imagem -->
+        <figcaption><strong>Montanha ao Amanhecer</strong>Paisagem natural</figcaption>
+      </figure>
+
+      <figure onclick="abrir('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80','Praia Tropical','Litoral paradisíaco')">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=70" alt="Praia"/>
+        <figcaption><strong>Praia Tropical</strong>Litoral paradisíaco</figcaption>
+      </figure>
+
+      <figure onclick="abrir('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&q=80','Floresta Densa','Natureza exuberante')">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&q=70" alt="Floresta"/>
+        <figcaption><strong>Floresta Densa</strong>Natureza exuberante</figcaption>
+      </figure>
+
+      <figure onclick="abrir('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=80','Cidade à Noite','Skyline iluminado')">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&q=70" alt="Cidade"/>
+        <figcaption><strong>Cidade à Noite</strong>Skyline iluminado</figcaption>
+      </figure>
+
+      <figure onclick="abrir('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=80','Pico Nevado','Altitude e silêncio')">
+        <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=400&q=70" alt="Neve"/>
+        <figcaption><strong>Pico Nevado</strong>Altitude e silêncio</figcaption>
+      </figure>
+
+      <figure onclick="abrir('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=80','Deserto ao Entardecer','Areia e cores quentes')">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=400&q=70" alt="Deserto"/>
+        <figcaption><strong>Deserto ao Entardecer</strong>Areia e cores quentes</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+  <!-- lightbox: aparece por cima de tudo ao clicar numa foto -->
+  <div class="lightbox" id="lightbox" onclick="fechar(event)">
+    <button class="btn-fechar" onclick="fechar()">✕</button>
+    <div class="lightbox-conteudo">
+      <figure>
+        <img id="lb-img" src="" alt=""/>
+        <figcaption><strong id="lb-titulo"></strong><span id="lb-desc"></span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script>
+    // abre o lightbox com a foto clicada
+    function abrir(src, titulo, desc) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-titulo').textContent = titulo;
+      document.getElementById('lb-desc').textContent = desc;
+      document.getElementById('lightbox').classList.add('aberto');
+    }
+
+    // fecha o lightbox ao clicar fora da foto ou no botão ✕
+    function fechar(e) {
+      if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('btn-fechar')) {
+        document.getElementById('lightbox').classList.remove('aberto');
+      }
+    }
+
+    // também fecha ao pressionar Escape no teclado
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') fechar();
+    });
+  </script>
+
+</body>
+</html>

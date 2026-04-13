@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contato</title>
+
+  <!-- fonte arredondada que combina com o visual amigável do formulário -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* fundo roxo degradê para contrastar com o formulário branco */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* o formulário em si tem fundo branco e sombra
+       box-shadow cria a sombra ao redor do formulário
+       os dois valores criam camadas de sombra sobrepostas */
+    form {
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 30px 80px rgba(102,126,234,0.35),
+                  0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    /* topo do formulário com ícone e título */
+    .topo { margin-bottom: 28px; }
+    .topo .icone { font-size: 2rem; margin-bottom: 10px; }
+
+    .topo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .topo p { font-size: 0.9rem; color: #888; }
+
+    /* espaçamento entre cada campo do formulário */
+    .grupo { margin-bottom: 18px; }
+
+    /* rótulo acima de cada campo */
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    /* estilo dos campos de texto e e-mail */
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e8e8e8;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.93rem;
+      color: #333;
+      outline: none;
+      resize: vertical;         /* permite redimensionar só na vertical */
+      transition: border-color 0.2s;
+    }
+
+    /* ao clicar no campo a borda fica roxa */
+    input:focus, textarea:focus { border-color: #667eea; }
+
+    /* altura mínima da área de texto da mensagem */
+    textarea { min-height: 110px; }
+
+    /* botão de envio com gradiente e largura total */
+    .btn-enviar {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-enviar:hover { opacity: 0.88; }
+  </style>
+</head>
+<body>
+
+  <!-- tag form agrupa todos os campos de envio de mensagem
+       action="#" mantém na mesma página ao enviar
+       method="post" é a forma correta para envio de dados -->
+  <form action="#" method="post">
+
+    <!-- ícone e título do formulário -->
+    <div class="topo">
+      <div class="icone">✉️</div>
+      <h1>Fale Comigo</h1>
+      <p>Preencha e responderei o quanto antes!</p>
+    </div>
+
+    <!-- campo de nome -->
+    <div class="grupo">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required/>
+    </div>
+
+    <!-- campo de e-mail -->
+    <div class="grupo">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="voce@email.com" required/>
+    </div>
+
+    <!-- campo de assunto -->
+    <div class="grupo">
+      <label for="assunto">Assunto</label>
+      <input type="text" id="assunto" name="assunto" placeholder="Sobre o que você quer falar?"/>
+    </div>
+
+    <!-- área de texto para a mensagem -->
+    <div class="grupo">
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" name="mensagem" placeholder="Escreva aqui..." required></textarea>
+    </div>
+
+    <!-- botão que envia o formulário -->
+    <button type="submit" class="btn-enviar">Enviar mensagem →</button>
+
+  </form>
+
+</body>
+</html>

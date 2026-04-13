@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nossa Equipe</title>
+
+  <!-- Plus Jakarta Sans: fonte moderna e legível -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8f9fe;
+      padding: 70px 24px;
+      color: #1a1a2e;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 56px; }
+    header h1 { font-size: 2.4rem; font-weight: 800; }
+    header p  { margin-top: 8px; color: #64748b; }
+
+    /* display: flex coloca os cards lado a lado
+       flex-wrap: wrap faz eles quebrarem linha quando não couberem
+       justify-content: center centraliza os cards na linha */
+    .equipe {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      justify-content: center;
+    }
+
+    /* cada card de membro da equipe */
+    .membro {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      width: 240px;
+      text-align: center;
+      border: 1px solid #e8edf5;
+      box-shadow: 0 4px 20px rgba(67,56,202,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      /* internamente também uso flex para organizar foto, nome, cargo etc. */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ao passar o mouse o card sobe */
+    .membro:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(67,56,202,0.13);
+    }
+
+    /* foto redonda do membro */
+    .membro img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid #e0e7ff;
+    }
+
+    /* nome em negrito */
+    .nome { font-size: 1.05rem; font-weight: 700; color: #1a1a2e; }
+
+    /* pílula roxa com o cargo */
+    .cargo {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4338ca;
+      background: #eef2ff;
+      padding: 3px 12px;
+      border-radius: 40px;
+    }
+
+    /* biografia curta em cinza */
+    .bio { font-size: 0.83rem; color: #64748b; line-height: 1.6; }
+
+    /* linha de tags de habilidades */
+    .habilidades { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+
+    /* cada tag de habilidade */
+    .habilidade {
+      font-size: 0.7rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* ícones das redes sociais */
+    .redes { display: flex; gap: 7px; margin-top: 4px; }
+
+    .redes a {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.83rem;
+      color: #475569;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* ao passar o mouse o ícone fica roxo */
+    .redes a:hover { background: #4338ca; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- cabeçalho da página -->
+    <header>
+      <h1>Nossa Equipe</h1>
+      <p>As pessoas por trás dos projetos</p>
+    </header>
+
+    <!-- container com display: flex para organizar os cards lado a lado -->
+    <div class="equipe">
+
+      <!-- card do primeiro membro -->
+      <div class="membro">
+        <!-- foto do membro -->
+        <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=lucas&backgroundColor=b6e3f4" alt="Lucas Oliveira"/>
+        <p class="nome">Lucas Oliveira</p>
+        <span class="cargo">Front-end</span>
+        <p class="bio">Gosta de criar interfaces limpas e acessíveis com HTML e CSS.</p>
+        <!-- tags das tecnologias que ele domina -->
+        <div class="habilidades">
+          <span class="habilidade">HTML</span>
+          <span class="habilidade">CSS</span>
+          <span class="habilidade">JS</span>
+        </div>
+        <!-- links para as redes sociais -->
+        <div class="redes">
+          <a href="#">gh</a><a href="#">in</a>
+        </div>
+      </div>
+
+      <div class="membro">
+        <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=mariana&backgroundColor=ffdfbf" alt="Mariana Costa"/>
+        <p class="nome">Mariana Costa</p>
+        <span class="cargo">Designer</span>
+        <p class="bio">Transforma wireframes em telas bonitas e funcionais.</p>
+        <div class="habilidades">
+          <span class="habilidade">Figma</span>
+          <span class="habilidade">CSS</span>
+          <span class="habilidade">UX</span>
+        </div>
+        <div class="redes">
+          <a href="#">gh</a><a href="#">in</a><a href="#">dr</a>
+        </div>
+      </div>
+
+      <div class="membro">
+        <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=rafael&backgroundColor=d1f0c2" alt="Rafael Santos"/>
+        <p class="nome">Rafael Santos</p>
+        <span class="cargo">Back-end</span>
+        <p class="bio">Cuida da lógica do servidor e das integrações com banco de dados.</p>
+        <div class="habilidades">
+          <span class="habilidade">Python</span>
+          <span class="habilidade">SQL</span>
+          <span class="habilidade">API</span>
+        </div>
+        <div class="redes">
+          <a href="#">gh</a><a href="#">in</a>
+        </div>
+      </div>
+
+      <div class="membro">
+        <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=fernanda&backgroundColor=ffd5dc" alt="Fernanda Lima"/>
+        <p class="nome">Fernanda Lima</p>
+        <span class="cargo">DevOps</span>
+        <p class="bio">Mantém tudo no ar e garante que os deploys sejam tranquilos.</p>
+        <div class="habilidades">
+          <span class="habilidade">Linux</span>
+          <span class="habilidade">Docker</span>
+          <span class="habilidade">Git</span>
+        </div>
+        <div class="redes">
+          <a href="#">gh</a><a href="#">in</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</body>
+</html>

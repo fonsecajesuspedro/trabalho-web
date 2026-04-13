@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testemunhos</title>
+
+  <!-- Cormorant Garamond para as citações, Jost para o restante -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* fundo escuro para destacar os cartões de depoimento */
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #0f1117;
+      color: #fff;
+      padding: 80px 24px;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 56px; }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      color: #f5f0e8;
+    }
+
+    /* grade que organiza os cartões em colunas automáticas */
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* cada cartão de depoimento */
+    .cartao {
+      background: #1a1b25;
+      border: 1px solid #2a2b38;
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color 0.3s;
+    }
+
+    /* ao passar o mouse a borda fica dourada */
+    .cartao:hover { border-color: #c9a96e; }
+
+    /* aspas decorativas grandes no topo do cartão */
+    .aspas {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      line-height: 0.6;
+      color: #c9a96e;
+      opacity: 0.6;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* estrelas douradas de avaliação */
+    .estrelas { color: #c9a96e; font-size: 0.83rem; letter-spacing: 2px; margin-bottom: 10px; }
+
+    /* blockquote é a tag semântica para citações de outras pessoas */
+    blockquote { margin: 0; padding: 0; }
+
+    /* o texto da citação fica em itálico usando font-style: italic
+       isso é a propriedade obrigatória deste exercício */
+    blockquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #d4cfc7;
+      margin-bottom: 20px;
+      font-style: italic; /* coloca o texto em itálico */
+    }
+
+    /* rodapé da citação com foto e nome do autor */
+    blockquote footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* foto redonda do autor */
+    blockquote footer img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #c9a96e;
+    }
+
+    /* nome do autor em estilo normal (não itálico) */
+    .nome { font-size: 0.88rem; font-weight: 500; color: #f5f0e8; font-style: normal; }
+
+    /* cargo ou função do autor */
+    .funcao { font-size: 0.75rem; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>O que dizem sobre o curso</h1>
+    </header>
+
+    <div class="grade">
+
+      <!-- cada cartão contém as estrelas e a citação com blockquote -->
+      <div class="cartao">
+        <span class="aspas">"</span>
+        <div class="estrelas">★★★★★</div>
+
+        <!-- blockquote agrupa o texto da citação e o autor -->
+        <blockquote>
+          <!-- texto em itálico com font-style: italic -->
+          <p>
+            O curso mudou minha forma de ver o desenvolvimento web.
+            Aprendi que HTML não é só estrutura, é semântica de verdade.
+          </p>
+          <!-- footer dentro do blockquote indica o autor da citação -->
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=ana&backgroundColor=b6e3f4" alt="Ana Lima"/>
+            <div>
+              <p class="nome">Ana Lima</p>
+              <p class="funcao">Front-end Developer</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="cartao">
+        <span class="aspas">"</span>
+        <div class="estrelas">★★★★★</div>
+        <blockquote>
+          <p>
+            Não imaginava que CSS fosse tão poderoso. Grid e Flexbox
+            resolveram problemas que eu tinha há meses.
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=carlos&backgroundColor=ffdfbf" alt="Carlos Souza"/>
+            <div>
+              <p class="nome">Carlos Souza</p>
+              <p class="funcao">UI Designer</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="cartao">
+        <span class="aspas">"</span>
+        <div class="estrelas">★★★★☆</div>
+        <blockquote>
+          <p>
+            Aprender as tags semânticas corretamente fez meu site
+            ficar muito melhor para o Google e para acessibilidade.
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=julia&backgroundColor=d1f0c2" alt="Julia Martins"/>
+            <div>
+              <p class="nome">Julia Martins</p>
+              <p class="funcao">Web Developer</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="cartao">
+        <span class="aspas">"</span>
+        <div class="estrelas">★★★★★</div>
+        <blockquote>
+          <p>
+            Os exercícios práticos fizeram toda a diferença.
+            Cada página construída reforçou um conceito diferente.
+          </p>
+          <footer>
+            <img src="https://api.dicebear.com/8.x/adventurer/svg?seed=pedro&backgroundColor=ffd5dc" alt="Pedro Alves"/>
+            <div>
+              <p class="nome">Pedro Alves</p>
+              <p class="funcao">Estudante de TI</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

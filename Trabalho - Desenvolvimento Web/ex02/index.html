@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Página de Perfil</title>
+
+  <!-- fonte do Google para o texto ficar com uma aparência mais moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* fundo bege claro, página centralizada verticalmente e horizontalmente */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f0eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* cartão branco com cantos arredondados e sombra */
+    .cartao {
+      background: #fff;
+      border-radius: 28px;
+      padding: 48px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    /* wrapper da foto para poder posicionar o bolinha verde por cima */
+    .foto-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    /* aqui uso border-radius: 50% para deixar a foto redonda
+       sem isso a imagem ficaria quadrada */
+    .foto-wrapper img {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;    /* a foto preenche o espaço sem distorcer */
+      border-radius: 50%;   /* 50% transforma o quadrado em círculo */
+      border: 4px solid #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      display: block;
+    }
+
+    /* bolinha verde de "online" no canto da foto */
+    .online {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      background: #22c55e;
+      border-radius: 50%;
+      border: 3px solid #fff;
+    }
+
+    /* nome em fonte serifada para dar um toque mais elegante */
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    /* cargo em laranja com letras maiúsculas e espaçadas */
+    .cargo {
+      font-size: 0.85rem;
+      color: #e67e22;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* biografia pequena com cor cinza */
+    .bio {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    /* linha de estatísticas com três números separados */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 24px;
+      padding: 18px 0;
+      border-top: 1px solid #f0ece8;
+      border-bottom: 1px solid #f0ece8;
+    }
+
+    /* número grande em negrito */
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    /* texto pequeno embaixo do número */
+    .stat span {
+      font-size: 0.75rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* linha com os botões das redes sociais */
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* estilo base dos botões de rede social */
+    .redes a {
+      padding: 9px 18px;
+      border-radius: 40px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .redes a:hover { opacity: 0.8; }
+
+    /* cada rede com sua cor característica */
+    .btn-github   { background: #1a1a2e; color: #fff; }
+    .btn-linkedin { background: #0077b5; color: #fff; }
+    .btn-insta    { background: linear-gradient(45deg,#f09433,#dc2743,#bc1888); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="cartao">
+
+    <div class="foto-wrapper">
+      <!-- tag img para exibir a foto de perfil
+           o border-radius no CSS deixa ela redonda -->
+      <img
+        src="https://api.dicebear.com/8.x/adventurer/svg?seed=dev&backgroundColor=ffdfbf"
+        alt="Foto de perfil"
+      />
+      <!-- bolinha verde indicando que o perfil está online -->
+      <div class="online"></div>
+    </div>
+
+    <!-- nome do perfil -->
+    <h1>João Silva</h1>
+
+    <!-- cargo ou função da pessoa -->
+    <p class="cargo">Estudante de Web</p>
+
+    <!-- breve descrição sobre a pessoa -->
+    <p class="bio">
+      Apaixonado por programação web, estou aprendendo HTML e CSS
+      do zero. Cada exercício concluído é uma vitória pequena,
+      mas muito satisfatória.
+    </p>
+
+    <!-- bloco de estatísticas rápidas -->
+    <div class="stats">
+      <div class="stat"><strong>15</strong><span>Exercícios</span></div>
+      <div class="stat"><strong>1</strong><span>Bimestre</span></div>
+      <div class="stat"><strong>2,5</strong><span>Pontos</span></div>
+    </div>
+
+    <!-- links para as redes sociais -->
+    <div class="redes">
+      <a href="#" class="btn-github">GitHub</a>
+      <a href="#" class="btn-linkedin">LinkedIn</a>
+      <a href="#" class="btn-insta">Instagram</a>
+    </div>
+
+  </div>
+</body>
+</html>
